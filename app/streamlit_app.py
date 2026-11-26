@@ -50,20 +50,67 @@ def get_model():
     return load_model(config=config)
 
 
-def plot_ecg(signal: np.ndarray, lead_names: list) -> plt.Figure:
-    """Рисует 12 отведений ЭКГ в сетке 4×3."""
+#  def plot_ecg(signal: np.ndarray, lead_names: list) -> plt.Figure:
+#     """Рисует 12 отведений ЭКГ в сетке 4×3."""
+#     fig, axes = plt.subplots(4, 3, figsize=(14, 8))
+#     axes = axes.flatten()
+
+#     for i, (lead, ax) in enumerate(zip(lead_names, axes)):
+#         ax.plot(signal[i], linewidth=0.7, color="steelblue")
+#         ax.set_title(lead, fontsize=11, fontweight="bold")
+#         ax.set_xticks([])
+#         ax.set_yticks([])
+#         for spine in ax.spines.values():
+#             spine.set_visible(False)
+
+#     fig.tight_layout()
+#     return fig 
+
+
+def plot_ecg(
+    signal: np.ndarray,
+    lead_names: list[str]
+) -> plt.Figure:
+
     fig, axes = plt.subplots(4, 3, figsize=(14, 8))
+    fig.patch.set_facecolor("#0D1117")
+
     axes = axes.flatten()
 
     for i, (lead, ax) in enumerate(zip(lead_names, axes)):
-        ax.plot(signal[i], linewidth=0.7, color="steelblue")
-        ax.set_title(lead, fontsize=11, fontweight="bold")
-        ax.set_xticks([])
-        ax.set_yticks([])
-        for spine in ax.spines.values():
-            spine.set_visible(False)
+        ax.set_facecolor("#161F2B")
 
-    fig.tight_layout()
+        ax.plot(
+            signal[i],
+            linewidth=1.1,
+            color="#2DD4BF"
+        )
+
+        ax.set_title(
+            lead,
+            fontsize=12,
+            color="#F1F5F9",
+            fontweight="bold"
+        )
+
+        ax.grid(
+            True,
+            color="#334155",
+            linewidth=0.5,
+            alpha=0.4
+        )
+
+        ax.tick_params(
+            labelbottom=False,
+            labelleft=False,
+            length=0
+        )
+
+        for spine in ax.spines.values():
+            spine.set_color("#263747")
+
+    fig.tight_layout(pad=2)
+
     return fig
 
 
@@ -110,7 +157,34 @@ def show_results(probs: dict, threshold: float) -> None:
 
 # =================== интерфейс ===================
 
-st.title("❤️ ECG Analyzer")
+
+st.markdown("""
+<div style="padding: 20px 0 25px 0;">
+    <div style="color: #14B8A6;
+                font-size: 13px;
+                letter-spacing: 3px;">
+        NEURAL NETWORK · PTB-XL
+    </div>
+    <h1 style="font-size: 48px;
+               margin: 0;
+               color: #F1F5F9;">
+        ECG Analyzer
+    </h1>
+    <p style="color: #94A3B8;
+              font-size: 18px;">
+        Интеллектуальный анализ электрокардиограмм
+    </p>
+</div>
+""", unsafe_allow_html=True)
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Отведений ЭКГ", "12")
+col2.metric("Классов модели", "5")
+col3.metric("Ожидаемая частота", "100 Гц")
+
+st.divider()
+
 st.markdown(
     "Учебное приложение для анализа электрокардиограмм "
     "с помощью нейронных сетей."
