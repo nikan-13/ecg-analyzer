@@ -168,32 +168,30 @@ def show_results(probs: dict, threshold: float) -> None:
             else "Ниже порога"
         )
 
-        st.markdown(f"""
-        <div class="result-card">
-            <div class="result-header">
-                <div>
-                    <span class="class-code">{safe_name}</span>
-                    <span class="class-label">{label}</span>
-                </div>
-                <span class="result-value"
-                      style="color:{color}">
-                    {prob:.1%}
-                </span>
-            </div>
+        st.markdown(
+            f'<div class="result-card">'
+            f'<div class="result-header">'
+            f'<div>'
+            f'<span class="class-code">{safe_name}</span>'
+            f'<span class="class-label">{label}</span>'
+            f'</div>'
+            f'<span class="result-value" style="color:{color}">'
+            f'{prob:.1%}'
+            f'</span>'
+            f'</div>'
+            f'<div class="probability-track">'
+            f'<div class="probability-fill" '
+            f'style="width:{prob * 100}%;background:{color};">'
+            f'</div>'
+            f'<div class="threshold-marker" '
+            f'style="left:{threshold * 100}%;">'
+            f'</div>'
+            f'</div>'
+            f'<div class="result-status">{status}</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
 
-            <div class="probability-track">
-                <div class="probability-fill"
-                     style="width:{prob * 100}%;
-                            background:{color};">
-                </div>
-                <div class="threshold-marker"
-                     style="left:{threshold * 100}%;">
-                </div>
-            </div>
-
-            <div class="result-status">{status}</div>
-        </div>
-        """, unsafe_allow_html=True)
 
     st.caption(
         "Вертикальная отметка на шкалах — порог классификации. "

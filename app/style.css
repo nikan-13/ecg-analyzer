@@ -313,3 +313,28 @@ h1, h2, h3 {
         font-size: 12px;
     }
 }
+
+
+.probability-track {
+    height: 10px;
+    background: #293747;
+    border-radius: 20px;
+}
+
+.probability-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+.result-card {
+    padding: 18px 22px;
+    margin-bottom: 4px;
+}
+
+.threshold-marker {
+    top: -4px;
+    height: 18px;
+    width: 2px;
+    background: #E2E8F0;
+}
