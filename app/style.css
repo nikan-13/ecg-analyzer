@@ -1,0 +1,82 @@
+
+/* Основная область */
+.block-container {
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+    max-width: 1500px;
+}
+
+/* Боковая панель */
+[data-testid="stSidebar"] {
+    background: #111827;
+    border-right: 1px solid #253344;
+}
+
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #E2E8F0;
+    font-size: 19px;
+}
+
+/* Карточки показателей */
+[data-testid="stMetric"] {
+    background: #161F2B;
+    border: 1px solid #263747;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+[data-testid="stMetricValue"] {
+    color: #2DD4BF;
+    font-weight: 600;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #94A3B8;
+}
+
+/* Кнопки */
+.stButton > button {
+    background: #14B8A6;
+    color: #071A1A;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: #2DD4BF;
+    color: #071A1A;
+    box-shadow: 0 0 18px rgba(20,184,166,0.2);
+}
+
+/* Загрузка файла */
+[data-testid="stFileUploaderDropzone"] {
+    background: #161F2B;
+    border: 1px dashed #3C566A;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+/* Графики */
+[data-testid="stImage"] img {
+    border-radius: 12px;
+}
+
+/* Уведомления */
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Разделители */
+hr {
+    border-color: #263747;
+    margin: 20px 0;
+}
+
+/* Заголовки */
+h1, h2, h3 {
+    letter-spacing: -0.5px;
+}
