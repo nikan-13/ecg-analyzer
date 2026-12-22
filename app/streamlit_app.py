@@ -226,6 +226,8 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+st.page_link('pages/1_Report.py', label='Сравнительный отчёт · 14 моделей на PTB-XL', icon='📊')
+
 col1, col2, col3 = st.columns(3)
 
 col1.metric("Отведений ЭКГ", len(LEAD_NAMES))
